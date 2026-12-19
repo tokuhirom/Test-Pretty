@@ -1,0 +1,39 @@
+name: test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        perl: ['5.16', 'latest']
+        # Test::Pretty hooks into Test::Builder internals that changed when
+        # Test::More moved onto Test2 (1.302xxx). The last pre-Test2 release
+        # is the supported configuration; the latest Test::More job shows the
+        # current state of Test2 compatibility and is allowed to fail.
+        test-simple: ['EXODIST/Test-Simple-1.001014.tar.gz']
+        include:
+          - perl: 'latest'
+            test-simple: 'Test::Simple'
+            experimental: true
+    continue-on-error: ${{ matrix.experimental == true }}
+    name: perl ${{ matrix.perl }} / ${{ matrix.test-simple }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shogo82148/actions-setup-perl@5ea674d4659deeadfc66a192e90a239404c012f2 # v1.44.6
+        with:
+          perl-version: ${{ matrix.perl }}
+      - run: perl -V
+      - run: cpanm --notest --installdeps .
+      - run: cpanm --notest ${{ matrix.test-simple }}
+      - run: prove -lv t

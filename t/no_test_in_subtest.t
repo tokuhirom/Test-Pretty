@@ -2,6 +2,7 @@ use strict;
 use warnings;
 use utf8;
 use Test::More;
+use lib '.';
 use t::Util;
 
 my $tap = run_test('t/plx/no_test_in_subtest.plx');

@@ -2,6 +2,7 @@ use strict;
 use warnings;
 use utf8;
 use Test::More;
+use lib '.';
 use t::Util;
 BEGIN { $ENV{RELEASE_TESTING}=0}
 
