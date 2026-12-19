@@ -2,6 +2,7 @@ use strict;
 use warnings;
 use utf8;
 use Test::More;
+use lib '.';
 use t::Util;
 
 my $tap = run_test('t/plx/skip.plx');

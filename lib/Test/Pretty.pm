@@ -398,6 +398,15 @@ __END__
 
 Test::Pretty - Smile Precure!
 
+=head1 DEPRECATED
+
+This module is no longer maintained. It hooks into Test::Builder internals
+that changed when Test::More moved onto Test2 (Test::More 1.302xxx, 2016),
+and it does not work with current Test::More releases.
+
+For readable test output, use a Test2-based harness such as
+L<yath|Test2::Harness> instead.
+
 =head1 SYNOPSIS
 
   use Test::Pretty;
