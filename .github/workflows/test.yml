@@ -15,16 +15,10 @@ jobs:
       fail-fast: false
       matrix:
         perl: ['5.16', 'latest']
-        # Test::Pretty hooks into Test::Builder internals that changed when
-        # Test::More moved onto Test2 (1.302xxx). The last pre-Test2 release
-        # is the supported configuration; the latest Test::More job shows the
-        # current state of Test2 compatibility and is allowed to fail.
+        # Test::Pretty is deprecated and only works with Test::More releases
+        # before the move to Test2 (1.302xxx), so test against the last
+        # pre-Test2 release.
         test-simple: ['EXODIST/Test-Simple-1.001014.tar.gz']
-        include:
-          - perl: 'latest'
-            test-simple: 'Test::Simple'
-            experimental: true
-    continue-on-error: ${{ matrix.experimental == true }}
     name: perl ${{ matrix.perl }} / ${{ matrix.test-simple }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
